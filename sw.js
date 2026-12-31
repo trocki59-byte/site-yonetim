@@ -1,7 +1,7 @@
 // SiteDefter Service Worker — App Shell çevrimdışı önbellek
 // Firebase CDN ve harici istekleri doğrudan ağa bırakır.
 
-const CACHE_NAME = 'sitedefter-v1';
+const CACHE_NAME = 'sitedefter-v2';
 const APP_SHELL = [
   './',
   './index.html',
