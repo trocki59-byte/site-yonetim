@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>SiteDefter — Apartman &amp; Site Yönetim Sistemi</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Ana menü">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M12 52V20l16-9v41M28 27h24v25H12" stroke="#fff" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M19 28h4M19 36h4M19 44h4M35 34h4M43 34h4M35 42h4M43 42h4" stroke="#bfdbfe" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="sidebarBrandName">Güneşli Bahçe</span>
+          <span class="brand-sub">SiteDefter • Yönetim</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="cloud-pill" id="sidebarCloudPill" title="Firebase Bulut Durumu — Ayarları açmak için tıklayın">
+          <span class="dot"></span>
+          <span class="cloud-text">Yerel • IndexedDB</span>
+        </button>
+        <div class="sidebar-meta">SiteDefter v1.0 • KMK Uyumlu</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü aç">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Genel Bakış</h1>
+            <p class="page-subtitle" id="pageSubtitle"></p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="search-trigger" id="globalSearchBtn" title="Hızlı arama (Ctrl+K)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Daire, sakin, plaka, makbuz ara…</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+
+          <button type="button" class="btn btn-primary btn-sm topbar-action-btn" id="quickPayTopBtn" title="Hızlı Tahsilat (F2)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>Tahsilat Al</span>
+          </button>
+
+          <div class="topbar-clock tabular" id="topbarClock"></div>
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Açık / Koyu Tema" aria-label="Tema değiştir"></button>
+        </div>
+      </header>
+
+      <main class="content" id="appContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="drawerRoot"></div>
+  <div id="toastRoot" class="toast-stack" aria-live="polite"></div>
+  <div id="printRoot" class="print-only"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

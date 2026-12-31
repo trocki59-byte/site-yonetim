@@ -1,0 +1,18 @@
+{
+  "name": "SiteDefter — Apartman & Site Yönetim Sistemi",
+  "short_name": "SiteDefter",
+  "description": "KMK uyumlu apartman ve site yönetimi, aidat takibi, tahsilat, kasa, gider, sayaç paylaşımı ve Firebase bulut senkronizasyonu.",
+  "lang": "tr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

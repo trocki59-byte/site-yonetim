@@ -1,0 +1,24 @@
+SITEDEFTER — APARTMAN & SITE YONETIM SISTEMI
+=============================================
+
+1. YEREL CALISTIRMA
+   - BASLAT.bat dosyasina cift tiklayin.
+   - Tarayicinizda http://localhost:8080 acilir.
+   - Kurulum / Node.js / npm gerekmez (sifir derleme ESM yapisi).
+
+2. GITHUB PAGES UZERINDE CALISTIRMA
+   - https://trocki59-byte.github.io/site-yonetim/ adresini dogrudan kullanabilirsiniz.
+
+3. FIREBASE BULUT VERITABANI BAGLAMA
+   - Firebase Console'da proje acin, Firestore ve Authentication (Google / E-posta) etkinlestirin.
+   - Depodaki firestore.rules icerigini Firestore -> Rules sekmesine yapistirip yayinlayin.
+   - Uygulamada Ayarlar -> Firebase Bulut Veritabanı kartina firebaseConfig kodunuzu yapistirin.
+   - Giris yapip "Yerel Verileri Firebase'e Yukle" deyin.
+   - Detaylar icin FIREBASE_KURULUM.md dosyasini inceleyin.
+
+4. KISAYOLLAR
+   - Ctrl + K : Hizli Arama (Daire, sakin, plaka, fatura, makbuz)
+   - F2       : Hizli Tahsilat
+   - F4       : Toplu Aidat Tahakkuku
+   - F6       : Gider / Fatura Ekle
+   - Esc      : Acik pencereyi kapat

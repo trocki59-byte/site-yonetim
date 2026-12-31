@@ -1,0 +1,12 @@
+# Yerel gizli dosyalar ve servis anahtarları
+serviceAccountKey*.json
+*-adminsdk-*.json
+.env
+.env.*
+firebase-config.json
+.firebase/
+firebase-debug.log
+firestore-debug.log
+node_modules/
+.DS_Store
+Thumbs.db

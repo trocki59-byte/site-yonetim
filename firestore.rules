@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// SiteDefter Apartman & Site Yönetim Sistemi — Firestore Güvenlik Kuralları
+// Her yönetici yalnızca kendi site verilerine (sites/{userId}/...) erişebilir.
+// Birden fazla site için sites/{userId}/workspaces/{siteCode}/... yapısı desteklenir.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAllowedCollection(name) {
+      return name in [
+        'blocks',
+        'units',
+        'residents',
+        'residentHistory',
+        'dues',
+        'payments',
+        'expenses',
+        'suppliers',
+        'accounts',
+        'transfers',
+        'meters',
+        'tickets',
+        'maintenance',
+        'staff',
+        'vehicles',
+        'announcements',
+        'decisions',
+        'polls',
+        'amenities',
+        'reservations',
+        'budgets',
+        'auditLog'
+      ];
+    }
+
+    // Varsayılan tek site kökü: sites/{userId}
+    match /sites/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.ownerId == userId;
+      allow delete: if false;
+
+      match /{collectionName}/{docId} {
+        allow read, write: if isOwner(userId) && isAllowedCollection(collectionName);
+      }
+
+      // Çoklu site desteği (isteğe bağlı siteCode alanı ile)
+      match /workspaces/{siteCode} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.ownerId == userId;
+        allow delete: if isOwner(userId);
+
+        match /{collectionName}/{docId} {
+          allow read, write: if isOwner(userId) && isAllowedCollection(collectionName);
+        }
+      }
+    }
+
+    // Diğer tüm erişimler kapalıdır
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
